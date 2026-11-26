@@ -1,22 +1,25 @@
 return {
   'nvim-treesitter/nvim-treesitter',
-  branch = 'master', -- Force Lazy to lock onto the stable legacy branch
+  branch = 'main', -- 'master' is archived and breaks on Neovim 0.12
+  lazy = false,
   build = ':TSUpdate',
   config = function()
-    -- Map Verilog file extensions cleanly
-    vim.filetype.add({
-      extension = {
-        v = "verilog",
-        sv = "verilog",
-      }
-    })
+    -- Neovim maps .v to V-lang by default
+    vim.filetype.add({ extension = { v = 'verilog' } })
 
-    -- The master branch setup API works exactly as expected
-    require('nvim-treesitter.configs').setup({
-      highlight = { enable = true },
-      indent = { enable = true },
-      ensure_installed = { "lua", "verilog", "vhdl" },
-      auto_install = false,
+    local parsers = { "lua", "systemverilog", "vhdl" }
+    require('nvim-treesitter').install(parsers)
+
+    -- The systemverilog parser covers plain Verilog too
+    vim.treesitter.language.register('systemverilog', { 'verilog', 'systemverilog' })
+
+    vim.api.nvim_create_autocmd('FileType', {
+      pattern = { 'lua', 'verilog', 'systemverilog', 'vhdl' },
+      callback = function()
+        if pcall(vim.treesitter.start) then
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+      end,
     })
   end
 }
