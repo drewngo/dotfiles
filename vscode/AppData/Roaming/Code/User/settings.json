@@ -1,0 +1,21 @@
+{
+    "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "workbench.sideBar.location": "right",
+    "files.autoSave": "afterDelay",
+    "python.createEnvironment.trigger": "off",
+    "http.systemCertificatesNode": true,
+    "geminicodeassist.project": "graphical-league-pmh0r",
+    "diffEditor.codeLens": true,
+    "files.exclude": {
+        "._*": true
+    },
+    "editor.inlineSuggest.enabled": false,
+    "workbench.activityBar.compact": true,
+    "workbench.activityBar.location": "top",
+    "editor.fontFamily": "'Lyth Mono'",
+    "editor.fontSize": 16,
+    "update.showReleaseNotes": false,
+    "workbench.colorTheme": "Batman",
+    "workbench.startupEditor": "none",
+    "editor.minimap.enabled": false
+}
